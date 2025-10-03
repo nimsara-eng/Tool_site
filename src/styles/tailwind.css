@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Colors */
+    --color-background: #050505; /* true-black */
+    --color-foreground: #ffffff; /* white */
+    --color-border: rgba(255, 255, 255, 0.1); /* white-10 */
+    --color-input: #1a1a1a; /* gray-900 */
+    --color-ring: #00d4ff; /* cyan-400 */
+    
+    /* Card & Surface Colors */
+    --color-card: #1a1a1a; /* gray-900 */
+    --color-card-foreground: #ffffff; /* white */
+    --color-popover: #2a2a2a; /* gray-800 */
+    --color-popover-foreground: #ffffff; /* white */
+    
+    /* Muted Colors */
+    --color-muted: #2a2a2a; /* gray-800 */
+    --color-muted-foreground: #a0a0a0; /* gray-400 */
+    
+    /* Primary Colors */
+    --color-primary: #0a0a0a; /* gray-950 */
+    --color-primary-foreground: #ffffff; /* white */
+    
+    /* Secondary Colors */
+    --color-secondary: #1a1a1a; /* gray-900 */
+    --color-secondary-foreground: #ffffff; /* white */
+    
+    /* Accent Colors */
+    --color-accent: #00d4ff; /* cyan-400 */
+    --color-accent-foreground: #0a0a0a; /* gray-950 */
+    
+    /* State Colors */
+    --color-success: #00ff88; /* green-400 */
+    --color-success-foreground: #0a0a0a; /* gray-950 */
+    
+    --color-warning: #ffaa00; /* orange-400 */
+    --color-warning-foreground: #0a0a0a; /* gray-950 */
+    
+    --color-error: #ff4444; /* red-400 */
+    --color-error-foreground: #ffffff; /* white */
+    
+    --color-destructive: #ff4444; /* red-400 */
+    --color-destructive-foreground: #ffffff; /* white */
+    
+    /* Surface & Glass Colors */
+    --color-surface: #2a2a2a; /* gray-800 */
+    --color-glass: rgba(255, 255, 255, 0.1); /* white-10 */
+    --color-glass-border: rgba(255, 255, 255, 0.2); /* white-20 */
+    
+    /* Text Hierarchy */
+    --color-text-primary: #ffffff; /* white */
+    --color-text-secondary: #a0a0a0; /* gray-400 */
+    
+    /* Neon Glow Colors */
+    --color-neon-cyan: #00d4ff; /* cyan-400 */
+    --color-neon-purple: #8b5cf6; /* purple-500 */
+    --color-neon-green: #10b981; /* emerald-500 */
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Effects */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+  }
+  
+  .glass-card {
+    @apply glass;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Neon Glow Effects */
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  
+  .neon-glow-hover:hover {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+    transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* 3D Transform Effects */
+  .tilt-hover {
+    transform-style: preserve-3d;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .tilt-hover:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(10px);
+  }
+  
+  /* Floating Animation */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  /* Pulse Breathing Effect */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { 
+      transform: scale(1);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+    }
+    50% { 
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+    }
+  }
+  
+  /* Gradient Mesh Backgrounds */
+  .gradient-mesh {
+    background: conic-gradient(from 0deg at 50% 50%, 
+      rgba(0, 212, 255, 0.1) 0deg,
+      rgba(139, 92, 246, 0.1) 120deg,
+      rgba(16, 185, 129, 0.1) 240deg,
+      rgba(0, 212, 255, 0.1) 360deg);
+    animation: gradient-shift 8s ease-in-out infinite;
+  }
+  
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  /* Navigation Styles */
+  .nav-link {
+    @apply relative px-4 py-2 text-sm font-medium text-text-secondary transition-all duration-300;
+  }
+  
+  .nav-link:hover {
+    @apply text-accent;
+  }
+  
+  .nav-link.active {
+    @apply text-accent;
+  }
+  
+  .nav-link.active::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-accent;
+  }
+  
+  /* Tool Card Styles */
+  .tool-card {
+    @apply glass-card p-6 transition-all duration-300 cursor-pointer;
+  }
+  
+  .tool-card:hover {
+    @apply neon-glow;
+    transform: translateY(-4px) scale(1.02);
+  }
+  
+  /* CTA Button Styles */
+  .cta-primary {
+    @apply bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold;
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  
+  .cta-primary:hover {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  }
+}
+
+@layer utilities {
+  /* Custom Spacing */
+  .space-golden > * + * {
+    margin-top: 1.618rem;
+  }
+  
+  /* Text Shadows for Neon Effect */
+  .text-neon {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  /* Backdrop Blur Utilities */
+  .backdrop-blur-glass {
+    backdrop-filter: blur(20px);
+  }
+  
+  /* Custom Scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.5);
+    border-radius: 2px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.7);
+  }
+}
